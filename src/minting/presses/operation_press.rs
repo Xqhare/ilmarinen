@@ -51,7 +51,7 @@ mod operation {
                 3 => first_name_type(data, rng),
                 4 => last_name_type(data, rng),
                 5 => metal_alloy_press(data, rng),
-                _ => artifact_type_type(&data, rng).map(|x| x.to_string()),
+                _ => artifact_type_type(data, rng).map(std::string::ToString::to_string),
             }
         } else {
             Err(Error::other("obj_type failed"))

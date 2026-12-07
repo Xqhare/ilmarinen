@@ -4,12 +4,14 @@ pub struct MintingResult {
 }
 
 impl MintingResult {
+    #[must_use]
     pub fn new() -> MintingResult {
         Default::default()
     }
     pub fn add_result<S: ToString>(&mut self, result: S) {
         self.result.push(result.to_string());
     }
+    #[must_use]
     pub fn get_results(&self) -> &Vec<String> {
         &self.result
     }

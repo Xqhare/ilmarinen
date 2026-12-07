@@ -31,9 +31,9 @@ pub fn ship_class_press(
     let ship_name = ship_name_press(data, rng, "")?;
     if ship_size.is_empty() || ship_size == " " {
         let ship_size_generated = ship_size_type(data, rng)?;
-        let ship_type = ship_type_type(data, rng, &ship_size_generated)?;
-        let ship_tech = ship_tech_die(rng, &ship_size_generated, avg_speed, avg_range)?;
-        let ship_fame = ship_fame_press(data, rng, &ship_size_generated)?;
+        let ship_type = ship_type_type(data, rng, ship_size_generated)?;
+        let ship_tech = ship_tech_die(rng, ship_size_generated, avg_speed, avg_range)?;
+        let ship_fame = ship_fame_press(data, rng, ship_size_generated)?;
         Ok(format!(
             "{ship_name}-Class: It's a {ship_type}. {ship_tech} {ship_fame}"
         ))

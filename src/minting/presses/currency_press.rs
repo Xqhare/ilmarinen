@@ -103,7 +103,7 @@ mod currency {
     ) -> Result<String, Error> {
         let abbr = currency_abbreviation_type(rng, unicode, currency_name)?;
         let mut out: Vec<String> = vec![
-            format!("This is a decimal currency."),
+            "This is a decimal currency.".to_string(),
             format!("The currency is called {currency_name} and abbreviated as {abbr}."),
         ];
         // Main unit
@@ -111,7 +111,7 @@ mod currency {
         out.push(currency_coin_denomination_and_material_die(
             data,
             rng,
-            &currency_name,
+            currency_name,
         )?);
         // Rest unit generation
         if unit_amount > 0 {
@@ -137,8 +137,7 @@ mod currency {
                         out.insert(
                             4,
                             format!(
-                                "The super unit {} exchanges for 1 {} = 100 {}.",
-                                super_unit_name, super_unit_name, currency_name
+                                "The super unit {super_unit_name} exchanges for 1 {super_unit_name} = 100 {currency_name}."
                             ),
                         );
                     } else {
@@ -189,7 +188,7 @@ mod currency {
     ) -> Result<String, Error> {
         let abbr = currency_abbreviation_type(rng, unicode, currency_name)?;
         let mut out: Vec<String> = vec![
-            format!("This is a non decimal currency."),
+            "This is a non decimal currency.".to_string(),
             format!("The currency is called {currency_name} and abbreviated as {abbr}."),
         ];
         // Main unit
@@ -197,7 +196,7 @@ mod currency {
         out.push(currency_coin_denomination_and_material_die(
             data,
             rng,
-            &currency_name,
+            currency_name,
         )?);
         // Safety check!
         if unit_amount
@@ -247,8 +246,7 @@ mod currency {
                         out.insert(
                             4,
                             format!(
-                                "The super unit {} exchanges for 1 {} = {} {}.",
-                                super_unit_name, super_unit_name, super_base, currency_name
+                                "The super unit {super_unit_name} exchanges for 1 {super_unit_name} = {super_base} {currency_name}."
                             ),
                         );
                     } else {
@@ -303,15 +301,15 @@ mod currency {
     ) -> Result<String, Error> {
         let abbr = currency_abbreviation_type(rng, unicode, currency_name)?;
         let mut out: Vec<String> = vec![
-            format!("This is a time based currency."),
+            "This is a time based currency.".to_string(),
             format!("The currency is called {currency_name} and abbreviated as {abbr}."),
         ];
         // Main unit
-        out.push(format!("The main unit is called {currency_name} and 1 {currency_name} is equal to {} hours of work for the good of society.", currency_time_fractions_type(&data, rng)?));
+        out.push(format!("The main unit is called {currency_name} and 1 {currency_name} is equal to {} hours of work for the good of society.", currency_time_fractions_type(data, rng)?));
         out.push(currency_coin_denomination_and_material_die(
             data,
             rng,
-            &currency_name,
+            currency_name,
         )?);
         // Rest unit generation
         if unit_amount > 0 {
@@ -345,8 +343,7 @@ mod currency {
                         out.insert(
                             4,
                             format!(
-                                "The super unit {} exchanges for 1 {} = {} {}.",
-                                super_unit_name, super_unit_name, super_base, currency_name
+                                "The super unit {super_unit_name} exchanges for 1 {super_unit_name} = {super_base} {currency_name}."
                             ),
                         );
                     } else {
@@ -451,12 +448,12 @@ mod currency {
         let seed = { if reverse { 4 } else { 3 } };
         if let Ok(n) = rng.random_from_range(0, seed) {
             match n {
-                0 => currency_icon_inscription_type(&data, rng),
-                1 => currency_icon_figure_type(&data, rng),
-                2 => currency_icon_partial_die(&data, rng),
+                0 => currency_icon_inscription_type(data, rng),
+                1 => currency_icon_figure_type(data, rng),
+                2 => currency_icon_partial_die(data, rng),
                 3 => Ok(format!(
                     "a incuse of a {}",
-                    currency_icon_incuse_type(&data, rng)?
+                    currency_icon_incuse_type(data, rng)?
                 )),
                 _ => Ok("the same motif repeated".to_string()),
             }
@@ -469,7 +466,7 @@ mod currency {
         data: &UnitArchipelago,
         rng: &mut Fortuna,
     ) -> Result<String, Error> {
-        let type_to_check = currency_figure_type(&data, rng)?;
+        let type_to_check = currency_figure_type(data, rng)?;
         let rand_range = if let Ok(range) = rng.random_from_range(0, 4) {
             range
         } else {
@@ -477,19 +474,19 @@ mod currency {
         };
         match type_to_check {
             "Person" => {
-                let gender_to_check = currency_person_social_gender_type(&data, rng)?;
+                let gender_to_check = currency_person_social_gender_type(data, rng)?;
                 match gender_to_check {
                     "male" => Ok(format!(
                         "a male figure with {}",
-                        currency_coin_bonus_iconography_type(&data, rng)?
+                        currency_coin_bonus_iconography_type(data, rng)?
                     )),
                     "female" => Ok(format!(
                         "a female figure with {}",
-                        currency_coin_bonus_iconography_type(&data, rng)?
+                        currency_coin_bonus_iconography_type(data, rng)?
                     )),
                     "indiscernible" => Ok(format!(
                         "a indiscernible figure with {}",
-                        currency_coin_bonus_iconography_type(&data, rng)?
+                        currency_coin_bonus_iconography_type(data, rng)?
                     )),
                     _ => Err(Error::other(format!(
                         "{gender_to_check} from json library is not implemented in icon_figure_type!"
@@ -499,33 +496,33 @@ mod currency {
             "Creature" => match rand_range {
                 0 => Ok(format!(
                     "a mythical {} and a {}",
-                    currency_icon_mythical_creature_type(&data, rng)?,
-                    currency_coin_bonus_iconography_type(&data, rng)?
+                    currency_icon_mythical_creature_type(data, rng)?,
+                    currency_coin_bonus_iconography_type(data, rng)?
                 )),
                 _ => Ok(format!(
                     "a mythical {}",
-                    currency_icon_mythical_creature_type(&data, rng)?
+                    currency_icon_mythical_creature_type(data, rng)?
                 )),
             },
             "Animal" => match rand_range {
                 0 => Ok(format!(
                     "a {} and a {}",
-                    currency_icon_animal_type(&data, rng)?,
-                    currency_coin_bonus_iconography_type(&data, rng)?
+                    currency_icon_animal_type(data, rng)?,
+                    currency_coin_bonus_iconography_type(data, rng)?
                 )),
-                _ => Ok(format!("a {}", currency_icon_animal_type(&data, rng)?)),
+                _ => Ok(format!("a {}", currency_icon_animal_type(data, rng)?)),
             },
             "Plant" => match rand_range {
                 0 => Ok(format!(
                     "a {} and a {}",
-                    currency_icon_plant_type(&data, rng)?,
-                    currency_coin_bonus_iconography_type(&data, rng)?
+                    currency_icon_plant_type(data, rng)?,
+                    currency_coin_bonus_iconography_type(data, rng)?
                 )),
-                _ => Ok(format!("a {}", currency_icon_plant_type(&data, rng)?)),
+                _ => Ok(format!("a {}", currency_icon_plant_type(data, rng)?)),
             },
             "Object" => match rand_range {
-                0 => Ok(format!("a {}", currency_figure_type(&data, rng)?)),
-                _ => Ok(format!("a {}", artifact_type_type(&data, rng)?)),
+                0 => Ok(format!("a {}", currency_figure_type(data, rng)?)),
+                _ => Ok(format!("a {}", artifact_type_type(data, rng)?)),
             },
             _ => Err(Error::other(format!(
                 "{type_to_check} from json library is not implemented in icon_figure_type!"
@@ -541,8 +538,8 @@ mod currency {
             match n {
                 0 => Ok(format!(
                     "a {} and a {}",
-                    &currency_icon_partial_type(data, rng)?,
-                    &currency_coin_bonus_iconography_type(data, rng)?
+                    currency_icon_partial_type(data, rng)?,
+                    currency_coin_bonus_iconography_type(data, rng)?
                 )),
                 _ => Ok(format!("a {}", currency_icon_partial_type(data, rng)?)),
             }
@@ -559,7 +556,7 @@ mod currency {
             if let Ok(n) = rng.random_from_range(0, 1)
                 && n == 0
             {
-                &artifact_type_type(data, rng)?
+                artifact_type_type(data, rng)?
             } else {
                 currency_icon_insignia_type(data, rng)?
             }
@@ -629,17 +626,17 @@ mod currency {
                     if let Ok(inner) = unicode.segment(currency_name) {
                         inner
                     } else {
-                        return Err(Error::other(format!("Unicode segmentation failed!")));
+                        return Err(Error::other("Unicode segmentation failed!".to_string()));
                     }
                 };
-                let first_letter = tmp_name_bind.get(0).expect("Len is at least 3");
+                let first_letter = tmp_name_bind.first().expect("Len is at least 3");
                 let (idx0, idx1) = {
                     if let Ok(idx0) = rng.random_index(tmp_name_bind.len())
                         && let Ok(idx1) = rng.random_index(tmp_name_bind.len())
                     {
                         (idx0, idx1)
                     } else {
-                        return Err(Error::other(format!("Random index failed!")));
+                        return Err(Error::other("Random index failed!".to_string()));
                     }
                 };
                 let letter1 = tmp_name_bind
@@ -665,10 +662,10 @@ mod currency {
                     if let Ok(inner) = unicode.segment(currency_name) {
                         inner
                     } else {
-                        return Err(Error::other(format!("Unicode segmentation failed!")));
+                        return Err(Error::other("Unicode segmentation failed!".to_string()));
                     }
                 };
-                let first_letter = tmp_name_bind.get(0).expect("Len is at least 3");
+                let first_letter = tmp_name_bind.first().expect("Len is at least 3");
                 let letter1 = tmp_name_bind.get(1).expect("Len is at least 3");
                 let letter2 = tmp_name_bind.get(2).expect("Len is at least 3");
                 Ok(format!(

@@ -308,9 +308,10 @@ pub fn general_currency_name_die(
                 if let Ok(n) = rng.random_from_range(0, 1)
                     && n == 0
                 {
-                    random_currency_real_fractional_name_type(data, rng).map(|x| x.to_string())
+                    random_currency_real_fractional_name_type(data, rng)
+                        .map(std::string::ToString::to_string)
                 } else {
-                    random_currency_real_name_type(data, rng).map(|x| x.to_string())
+                    random_currency_real_name_type(data, rng).map(std::string::ToString::to_string)
                 }
             }
         }
@@ -325,19 +326,19 @@ pub fn random_currency_name_type(
     random_letter_amount: usize,
 ) -> Result<String, Error> {
     if random_letter_amount == 0 {
-        Err(Error::other(format!(
-            "random_letter_amount may not be 0 (random_currency_name_type)"
-        )))
+        Err(Error::other(
+            "random_letter_amount may not be 0 (random_currency_name_type)".to_string(),
+        ))
     } else {
         let mut out: String = Default::default();
         for n in 0..random_letter_amount {
             if n == 0 {
                 out.push_str(&random_abc_type(data, rng)?.to_uppercase());
             } else {
-                out.push_str(&random_abc_type(data, rng)?);
+                out.push_str(random_abc_type(data, rng)?);
             }
         }
-        out.push_str(&currency_name_ending_die(data, rng)?);
+        out.push_str(currency_name_ending_die(data, rng)?);
         Ok(out)
     }
 }

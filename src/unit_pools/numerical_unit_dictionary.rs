@@ -22,7 +22,7 @@ impl From<(&str, &XffValue)> for NumericalUnitDictionary {
     fn from(value: (&str, &XffValue)) -> Self {
         let name = value.0.to_string();
         let mut data: Vec<NumericalUnitDictionaryEntry> = Default::default();
-        for (key, value) in value.1.as_object().expect("Must be an array").iter() {
+        for (key, value) in value.1.as_object().expect("Must be an array") {
             data.push(NumericalUnitDictionaryEntry::from((key.as_str(), value)));
         }
         NumericalUnitDictionary { name, data }

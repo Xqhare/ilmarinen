@@ -43,7 +43,7 @@ mod ship_name {
                 if let Ok(n) = rng.random_from_range(0, 1)
                     && n == 0
                 {
-                    ship_prefix_type(data, rng).map(|s| s.to_string())
+                    ship_prefix_type(data, rng).map(std::string::ToString::to_string)
                 } else if let Ok(i) = rng.random_from_range(0, 2) {
                     match i {
                         0 => ship_random_prefix_type(data, rng, 2),
@@ -62,9 +62,9 @@ mod ship_name {
     pub fn ship_name_die(data: &UnitArchipelago, rng: &mut Fortuna) -> Result<String, Error> {
         if let Ok(n) = rng.random_from_range(0, 4) {
             match n {
-                0 => formal_name_die(data, rng).map(|s| s.to_string()),
-                1 => formal_last_name_die(data, rng).map(|s| s.to_string()),
-                2 => ship_long_name_type(data, rng).map(|s| s.to_string()),
+                0 => formal_name_die(data, rng).map(|s| s.clone()),
+                1 => formal_last_name_die(data, rng).map(|s| s.clone()),
+                2 => ship_long_name_type(data, rng).map(std::string::ToString::to_string),
                 3 => {
                     let mut random_noun = random_place_noun_type(data, rng)?.to_string();
                     let first_letter = random_noun.remove(0).to_uppercase();

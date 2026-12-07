@@ -65,7 +65,7 @@ mod place {
                 fame_type(data, rng)?
             ))
         } else {
-            Err(Error::new(ErrorKind::Other, "Place description error"))
+            Err(Error::other("Place description error"))
         }
     }
 

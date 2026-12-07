@@ -15,7 +15,7 @@ impl LexicalUnitPool {
         self.unit_pool.extend(other.unit_pool);
         self.clone()
     }
-    /// Create a new, empty LexicalUnitPool
+    /// Create a new, empty `LexicalUnitPool`
     pub fn new(name: &str) -> Self {
         LexicalUnitPool {
             name: name.to_string(),

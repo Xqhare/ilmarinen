@@ -60,9 +60,9 @@ pub fn people_object_press(
     };
     let last_name = last_name_type(data, rng)?;
     let legal_name = if let Some(middle_name) = &middle_name {
-        format!("{} {} {}", first_name, middle_name, last_name)
+        format!("{first_name} {middle_name} {last_name}")
     } else {
-        format!("{} {}", first_name, last_name)
+        format!("{first_name} {last_name}")
     };
     let skills = {
         let mut tmp_map: HashMap<String, String> = HashMap::new();
@@ -74,8 +74,8 @@ pub fn people_object_press(
 
                 loop {
                     let (level, skill) = level_capped_skill_die(data, rng, skill_level)?;
-                    if !tmp_map.contains_key(&skill) {
-                        tmp_map.insert(skill, level);
+                    if let std::collections::hash_map::Entry::Vacant(e) = tmp_map.entry(skill) {
+                        e.insert(level);
                         break;
                     } else if tries > 10 {
                         break;

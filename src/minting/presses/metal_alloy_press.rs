@@ -10,7 +10,7 @@ pub fn metal_alloy_press(data: &UnitArchipelago, rng: &mut Fortuna) -> Result<St
     if let Ok(n) = rng.random_from_range(0, 2)
         && n == 0
     {
-        metal_die(data, rng).map(|x| x.to_string())
+        metal_die(data, rng).map(std::string::ToString::to_string)
     } else {
         alloy_die(data, rng)
     }
