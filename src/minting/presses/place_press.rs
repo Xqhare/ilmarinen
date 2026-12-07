@@ -37,7 +37,7 @@ pub fn place_press(data: &UnitArchipelago, rng: &mut Fortuna) -> Result<String, 
 }
 
 mod place {
-    use std::io::{Error, ErrorKind};
+    use std::io::Error;
 
     use fortuna::{Fortuna, RngApi};
 

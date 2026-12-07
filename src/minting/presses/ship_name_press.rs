@@ -62,8 +62,8 @@ mod ship_name {
     pub fn ship_name_die(data: &UnitArchipelago, rng: &mut Fortuna) -> Result<String, Error> {
         if let Ok(n) = rng.random_from_range(0, 4) {
             match n {
-                0 => formal_name_die(data, rng).map(|s| s.clone()),
-                1 => formal_last_name_die(data, rng).map(|s| s.clone()),
+                0 => formal_name_die(data, rng),
+                1 => formal_last_name_die(data, rng),
                 2 => ship_long_name_type(data, rng).map(std::string::ToString::to_string),
                 3 => {
                     let mut random_noun = random_place_noun_type(data, rng)?.to_string();
